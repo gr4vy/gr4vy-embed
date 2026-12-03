@@ -59,6 +59,8 @@ overrides:
   # 5.1.1 is runtime-compatible (same CJS API) — drop once auto upgrades octokit
   # fixes https://github.com/advisories/GHSA-xx4v-prfh-6cgc
   '@octokit/request-error@<5.1.1': ^5.1.1
+  # fixes https://github.com/gr4vy/gr4vy-embed/security/dependabot/335
+  websocket-driver: ^0.8.2
 minimumReleaseAgeExclude:
   # Renovate security update: fast-uri@3.1.7
   - fast-uri@3.1.7
