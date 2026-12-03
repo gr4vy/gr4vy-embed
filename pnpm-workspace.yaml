@@ -59,17 +59,16 @@ overrides:
   # 5.1.1 is runtime-compatible (same CJS API) — drop once auto upgrades octokit
   # fixes https://github.com/advisories/GHSA-xx4v-prfh-6cgc
   '@octokit/request-error@<5.1.1': ^5.1.1
-auditConfig:
-  ignoreGhsas:
-    # websocket-driver <0.8.0, only reached via sockjs from webpack-dev-server
-    # (dev-only) — https://github.com/advisories/GHSA-v36f-rjg3-3v46
-    #              https://github.com/advisories/GHSA-c4gv-fww2-jp3r
-    #              https://github.com/advisories/GHSA-9g4r-f5gq-qjrr
-    - GHSA-v36f-rjg3-3v46
-    - GHSA-c4gv-fww2-jp3r
-    - GHSA-9g4r-f5gq-qjrr
+  # sockjs (via webpack-dev-server) pins websocket-driver to a vulnerable range
+  # fixes https://github.com/advisories/GHSA-v36f-rjg3-3v46
+  #       https://github.com/advisories/GHSA-c4gv-fww2-jp3r
+  #       https://github.com/advisories/GHSA-9g4r-f5gq-qjrr
+  #       https://github.com/advisories/GHSA-7487-9gcw-9w8w
+  sockjs>websocket-driver: ^0.8.3
 minimumReleaseAgeExclude:
   # Renovate security update: fast-uri@3.1.7
   - fast-uri@3.1.7
   # Renovate security update: storybook@10.6.2
   - storybook@10.6.2
+  # security update: websocket-driver@0.8.3
+  - websocket-driver@0.8.3
