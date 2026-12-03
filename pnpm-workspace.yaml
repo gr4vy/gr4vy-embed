@@ -19,7 +19,8 @@ overrides:
   fast-uri: ^3.1.9 # fixes https://github.com/gr4vy/gr4vy-embed/security/dependabot/266
   brace-expansion@1: ^1.1.22
   # fixes https://github.com/gr4vy/gr4vy-embed/security/dependabot/327
-  glob@13: ^14.0.6
+  #       https://github.com/advisories/GHSA-3g3m-2fjr-6pw4
+  glob@>=11: ^14.0.6
   pacote@21: ^21.5.2
   sockjs>uuid: ^14.0.3
   # lerna/nx pin these transitively to exact vulnerable versions, so there is
