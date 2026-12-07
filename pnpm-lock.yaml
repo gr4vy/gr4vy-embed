@@ -212,8 +212,8 @@ importers:
   packages/embed-react:
     dependencies:
       '@babel/runtime':
-        specifier: ^7.29.15
-        version: 7.29.15
+        specifier: ^7.29.17
+        version: 7.29.17
       '@gr4vy/embed':
         specifier: ^2.44.0
         version: link:../embed
@@ -952,8 +952,8 @@ packages:
     peerDependencies:
       '@babel/core': ^7.0.0-0
 
-  '@babel/runtime@7.29.15':
-    resolution: {integrity: sha512-304gsbbGVmQc+cNGHzwHBlqepYdWLKj3VXCQBGt/EGcV7PUPfKI7kAUNW1FZEOCwlQiLvQjg1JEaAlRQ616h+Q==}
+  '@babel/runtime@7.29.17':
+    resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
 
   '@babel/template@7.29.7':
@@ -8796,7 +8796,7 @@ snapshots:
       pirates: 4.0.7
       source-map-support: 0.5.21
 
-  '@babel/runtime@7.29.15': {}
+  '@babel/runtime@7.29.17': {}
 
   '@babel/template@7.29.7':
     dependencies:
@@ -10434,7 +10434,7 @@ snapshots:
   '@testing-library/dom@10.4.1':
     dependencies:
       '@babel/code-frame': 7.29.7
-      '@babel/runtime': 7.29.15
+      '@babel/runtime': 7.29.17
       '@types/aria-query': 5.0.4
       aria-query: 5.3.0
       dom-accessibility-api: 0.5.16
