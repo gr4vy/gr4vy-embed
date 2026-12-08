@@ -19,14 +19,14 @@ overrides:
   fast-uri: ^3.1.9 # fixes https://github.com/gr4vy/gr4vy-embed/security/dependabot/266
   brace-expansion@1: ^1.1.22
   # fixes https://github.com/gr4vy/gr4vy-embed/security/dependabot/327
-  glob@13: ^14.0.6
-  pacote@21: ^21.5.2
+  glob@13: ^14.0.7
+  pacote@21: ^21.5.3
   sockjs>uuid: ^14.0.3
   # lerna/nx pin these transitively to exact vulnerable versions, so there is
   # no in-range upgrade available — drop each override once lerna ships a bump
   lerna>tar: ^7.5.24
   lerna>js-yaml: ^4.3.2
-  ip-address: ^10.7.6
+  ip-address: ^10.7.7
   nx>axios: ^1.20.0
   nx>brace-expansion: ^5.0.12
   postcss: ^8.5.32
