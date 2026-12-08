@@ -21,8 +21,7 @@
   "files": [
     "lib",
     "LICENSE",
-    "README",
-    "CHANGELOG.md"
+    "README"
   ],
   "peerDependencies": {
     "react": ">=18.3.1",
@@ -44,10 +43,5 @@
     "react-dom": "^18.3.1",
     "storybook": "10.6.2"
   },
-  "gitHead": "6606f868e978fc1aa7368557d2730d52170a9049",
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org",
-    "provenance": true
-  }
+  "gitHead": "6606f868e978fc1aa7368557d2730d52170a9049"
 }
