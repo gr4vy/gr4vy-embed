@@ -1,22 +1,9 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
-const { execSync } = require('child_process')
 const path = require('path')
 const { DefinePlugin } = require('webpack')
 
-const getCommitHash = () => {
-  try {
-    return `#${execSync(
-      'cat ../../.git/`cat ../../.git/HEAD | cut -d \\  -f 2`'
-    )
-      .toString()
-      .trim()}`
-  } catch (err) {
-    return ''
-  }
-}
-
 const PACKAGE_VERSION = JSON.stringify(
-  process.env.PACKAGE_VERSION || getCommitHash()
+  process.env.PACKAGE_VERSION || require('./package.json').version
 )
 console.log('Building version', PACKAGE_VERSION)
 

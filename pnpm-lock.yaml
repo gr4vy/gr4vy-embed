@@ -163,7 +163,7 @@ importers:
   apps/example-cdn:
     dependencies:
       '@gr4vy/embed':
-        specifier: ^2.44.0
+        specifier: workspace:^
         version: link:../../packages/embed
     devDependencies:
       '@playwright/test':
@@ -173,19 +173,19 @@ importers:
   apps/example-cjs:
     dependencies:
       '@gr4vy/embed':
-        specifier: ^2.44.0
+        specifier: workspace:^
         version: link:../../packages/embed
 
   apps/example-esm:
     dependencies:
       '@gr4vy/embed':
-        specifier: ^2.44.0
+        specifier: workspace:^
         version: link:../../packages/embed
 
   apps/example-react:
     dependencies:
       '@gr4vy/embed-react':
-        specifier: ^2.43.0
+        specifier: workspace:^
         version: link:../../packages/embed-react
       react:
         specifier: ^17.0.2
@@ -207,7 +207,7 @@ importers:
   packages/embed-cdn:
     dependencies:
       '@gr4vy/embed':
-        specifier: ^2.44.0
+        specifier: workspace:^
         version: link:../embed
 
   packages/embed-react:
@@ -216,7 +216,7 @@ importers:
         specifier: ^7.29.17
         version: 7.29.17
       '@gr4vy/embed':
-        specifier: ^2.44.0
+        specifier: workspace:^
         version: link:../embed
       lodash.isequal:
         specifier: ^4.5.0

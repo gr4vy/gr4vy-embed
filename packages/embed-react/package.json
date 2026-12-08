@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@babel/runtime": "^7.29.17",
-    "@gr4vy/embed": "^2.44.0",
+    "@gr4vy/embed": "workspace:^",
     "lodash.isequal": "^4.5.0"
   },
   "devDependencies": {
