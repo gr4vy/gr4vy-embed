@@ -4,9 +4,6 @@ packages:
 allowBuilds:
   esbuild: true
   unrs-resolver: true
-  # lerna dependency; its postinstall only primes the nx daemon/cache,
-  # lerna works without it — keep the script blocked
-  nx: false
 linkWorkspacePackages: true
 managePackageManagerVersions: false
 minimumReleaseAge: 4320
@@ -18,21 +15,10 @@ overrides:
   css-what: ^5.1.0
   fast-uri: ^3.1.9 # fixes https://github.com/gr4vy/gr4vy-embed/security/dependabot/266
   brace-expansion@1: ^1.1.22
-  # fixes https://github.com/gr4vy/gr4vy-embed/security/dependabot/327
-  glob@13: ^14.0.7
-  pacote@21: ^21.5.3
   sockjs>uuid: ^14.0.3
   # sockjs pins ^0.7.4; fixes https://github.com/gr4vy/gr4vy-embed/security/dependabot/335
   websocket-driver: ^0.8.2
-  # lerna/nx pin these transitively to exact vulnerable versions, so there is
-  # no in-range upgrade available — drop each override once lerna ships a bump
-  lerna>tar: ^7.5.24
-  lerna>js-yaml: ^4.3.2
-  ip-address: ^10.7.7
-  nx>axios: ^1.20.0
-  nx>brace-expansion: ^5.0.12
   postcss: ^8.5.32
-  undici: ^6.28.1
   # forced globally (not scoped to @7) since @storybook/builder-webpack5 pulls
   # in the 6.x line, which the advisory's "<7.4.5" range also flags
   webpack-dev-middleware: ^7.4.6
@@ -43,24 +29,13 @@ overrides:
   shell-quote: ^1.11.0
   # fixes https://github.com/advisories/GHSA-68fv-2mgg-jv7q
   source-map-js: ^1.2.2
-  # fixes https://github.com/advisories/GHSA-w2vw-w76x-qr89
-  nx: ^22.7.12
   # fixes https://github.com/advisories/GHSA-vc2v-76pw-4v95
   compression: ^1.8.2
   # fixes https://github.com/advisories/GHSA-x5fp-wj9c-mxmx and
   # https://github.com/advisories/GHSA-4mjr-xmp4-gh2g
   qs: ^6.16.1
-  # fixes https://github.com/advisories/GHSA-r4xh-jqrq-34v2
-  smol-toml: ^1.9.1
   # fixes https://github.com/advisories/GHSA-rj75-hqrm-r3gf
   postcss-selector-parser: ^7.1.7
-  # fixes https://github.com/advisories/GHSA-q3jh-wrc6-jgq8
-  #       https://github.com/advisories/GHSA-8r9p-f939-6h3c
-  nx>follow-redirects: ^1.16.3
-  # the auto package pins @octokit/core v3, which only accepts request-error 2.x;
-  # 5.1.1 is runtime-compatible (same CJS API) — drop once auto upgrades octokit
-  # fixes https://github.com/advisories/GHSA-xx4v-prfh-6cgc
-  '@octokit/request-error@<5.1.1': ^5.1.1
 minimumReleaseAgeExclude:
   # Renovate security update: fast-uri@3.1.7
   - fast-uri@3.1.7

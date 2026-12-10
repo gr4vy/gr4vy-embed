@@ -12,7 +12,7 @@ Fixes # (issue)
 - [ ] I have run `pnpm run test` to make sure my changes pass all linters
 - [ ] I have pulled the latest changes from the upstream `main` branch
 - [ ] I have tested both the react and the CDN versions on local and integration environments
-- [ ] I have added the necessary labels to this PR in case a new release needs to be published after merging into `main` (e.g. `release` and `patch`)
+- [ ] The PR title is a conventional commit with the right type: `feat` (minor), `fix`, `perf` or `revert` (patch), `!` for a breaking change (major), anything else for no release. See "Releasing" in `CONTRIBUTING.md`
 
 ## Contribution guidelines
 
