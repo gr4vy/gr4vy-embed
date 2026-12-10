@@ -21,8 +21,7 @@
   "files": [
     "lib",
     "LICENSE",
-    "README",
-    "CHANGELOG.md"
+    "README"
   ],
   "peerDependencies": {
     "react": ">=18.3.1",
@@ -30,7 +29,7 @@
   },
   "dependencies": {
     "@babel/runtime": "^7.29.17",
-    "@gr4vy/embed": "^2.44.0",
+    "@gr4vy/embed": "workspace:^",
     "lodash.isequal": "^4.5.0"
   },
   "devDependencies": {
@@ -43,11 +42,5 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "storybook": "10.6.2"
-  },
-  "gitHead": "6606f868e978fc1aa7368557d2730d52170a9049",
-  "publishConfig": {
-    "access": "public",
-    "registry": "https://registry.npmjs.org",
-    "provenance": true
   }
 }

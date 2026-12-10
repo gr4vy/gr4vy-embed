@@ -1,0 +1,151 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+# Runs go one at a time, start to finish, so each release sees the previous
+# release's tag.
+concurrency:
+  group: release
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  # Opens or updates the release PR. On the release PR's merge it instead tags
+  # vX.Y.Z and creates a draft Release (see release-please-config.json).
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: release
+      deployment: false
+    permissions:
+      id-token: write
+    outputs:
+      created: ${{ steps.release.outputs['packages--release_created'] }}
+      tag: ${{ steps.release.outputs['packages--tag_name'] }}
+      version: ${{ steps.release.outputs['packages--version'] }}
+      pr: ${{ steps.release.outputs['packages--prNumber'] }}
+
+    steps:
+      # Not github.token: CI doesn't start on a PR opened with it.
+      - name: Get a release token from Octo STS
+        id: octo-sts
+        uses: octo-sts/action@f603d3be9d8dd9871a265776e625a27b00effe05 # v1.1.1
+        with:
+          scope: gr4vy
+          identity: gr4vy-embed-release
+
+      - name: Run release-please
+        id: release
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          token: ${{ steps.octo-sts.outputs.token }}
+
+  # Builds the tarballs from the tag, not HEAD: a later merge's run can be the
+  # one that releases. No environment and no secrets: this job installs and builds.
+  release-pack:
+    needs: release-please
+    if: needs.release-please.outputs.created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out the release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.tag }}
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Use Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: package.json
+
+      - name: Pack
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --filter @gr4vy/embed --filter @gr4vy/embed-react pack --pack-destination dist
+
+      # Stage only our two packages, at the release version, with no
+      # publishConfig that could send the publish elsewhere.
+      - name: Check the tarballs
+        env:
+          VERSION: ${{ needs.release-please.outputs.version }}
+        run: |
+          for tgz in dist/*.tgz; do tar -xOzf "$tgz" package/package.json; done |
+            jq -se --arg v "$VERSION" '
+              (map(.name) | sort) == ["@gr4vy/embed", "@gr4vy/embed-react"]
+              and all(.[]; .version == $v and .publishConfig == null)
+              and (.[] | select(.name == "@gr4vy/embed-react") | .dependencies["@gr4vy/embed"]) == "^" + $v'
+
+      - name: Upload the tarballs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: dist/
+          if-no-files-found: error
+
+  # Stages on npm, publishes the draft Release, then asks for approval.
+  # Installs nothing from the repo. npm's trusted publisher requires the
+  # `release` environment, which only allows main.
+  release-stage:
+    needs: [release-please, release-pack]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: release
+      deployment: false
+    permissions:
+      contents: write
+      id-token: write
+      pull-requests: write
+
+    steps:
+      # No checkout: this job only needs npm and the tarballs. Node 26 bundles
+      # npm 11.21+, which has `npm stage`.
+      - name: Use Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+
+      - name: Download the tarballs
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: dist/
+
+      - name: Stage on npm
+        run: |
+          for tgz in dist/*.tgz; do
+            status=0
+            npm stage publish "$tgz" --tag latest > out.log 2>&1 || status=$?
+            cat out.log
+            # On a re-run npm answers E409 for a version that's already staged.
+            [ "$status" = 0 ] || grep -qE 'E409|previously published' out.log
+          done
+
+      # Publishing makes the tag immutable, so it comes after staging.
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.release-please.outputs.tag }}
+        run: gh release edit "$TAG" --draft=false
+
+      - name: Ask for approval on the release PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ needs.release-please.outputs.pr }}
+          VERSION: ${{ needs.release-please.outputs.version }}
+        run: |
+          gh pr comment "$PR" --body "Staged \`@gr4vy/embed@$VERSION\` and \`@gr4vy/embed-react@$VERSION\` on npm. An npm owner approves each on npmjs.com with 2FA, under the package's staged versions, once \`npm stage list <package>\` shows \`status: staged\`, not \`validating\`."

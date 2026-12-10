@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "packages": {
+    "packages": {
+      "release-type": "simple",
+      "changelog-path": "/CHANGELOG.md",
+      "include-component-in-tag": false,
+      "exclude-paths": ["packages/embed-cdn"],
+      "extra-files": [
+        {
+          "type": "json",
+          "path": "embed/package.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "embed-react/package.json",
+          "jsonpath": "$.version"
+        }
+      ],
+      "draft": true,
+      "force-tag-creation": true
+    }
+  }
+}

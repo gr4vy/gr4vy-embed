@@ -81,10 +81,11 @@ jobs:
       - name: Create CDN build
         env:
           GITHUB_TOKEN: ${{ secrets.DISPATCH_ACCESS_TOKEN }}
+          PACKAGE_VERSION: '#${{ github.sha }}'
         run: |
           pnpm install --frozen-lockfile
           git fetch --tags
-          PACKAGE_VERSION=$($GITHUB_WORKSPACE/node_modules/.bin/auto shipit -dq) pnpm run build
+          pnpm run build
 
       - name: Push compiled content
         uses: s0/git-publish-subdir-action@ac113f6bfe8896e85a373534242c949a7ea74c98 # develop
