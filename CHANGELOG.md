@@ -1,4 +1,13 @@
-# v2.44.0 (Tue Sep 22 2026)
+# Changelog
+
+## [2.44.1](https://github.com/gr4vy/gr4vy-embed/compare/v2.44.0...v2.44.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **embed:** fix typo in the Apple Pay SDK loading warning ([#658](https://github.com/gr4vy/gr4vy-embed/issues/658)) ([aea6efb](https://github.com/gr4vy/gr4vy-embed/commit/aea6efb1e604bf4696c68dac6626caa41561e5f3))
+
+## v2.44.0 (Tue Sep 22 2026)
 
 #### 🚀 Enhancement
 
@@ -40,7 +49,7 @@
 
 ---
 
-# v2.43.0 (Wed Sep 02 2026)
+## v2.43.0 (Wed Sep 02 2026)
 
 #### 🚀 Enhancement
 
@@ -73,7 +82,7 @@
 
 ---
 
-# v2.42.0 (Mon Aug 10 2026)
+## v2.42.0 (Mon Aug 10 2026)
 
 #### 🚀 Enhancement
 
@@ -101,7 +110,7 @@
 
 ---
 
-# v2.41.0 (Wed Aug 05 2026)
+## v2.41.0 (Wed Aug 05 2026)
 
 #### 🚀 Enhancement
 
@@ -138,7 +147,7 @@
 
 ---
 
-# v2.40.0 (Wed Jul 15 2026)
+## v2.40.0 (Wed Jul 15 2026)
 
 #### 🚀 Enhancement
 
@@ -208,7 +217,7 @@
 
 ---
 
-# v2.39.0 (Thu May 07 2026)
+## v2.39.0 (Thu May 07 2026)
 
 #### 🚀 Enhancement
 
@@ -259,7 +268,7 @@
 
 ---
 
-# v2.38.0 (Wed Apr 01 2026)
+## v2.38.0 (Wed Apr 01 2026)
 
 #### 🚀 Enhancement
 
@@ -327,7 +336,7 @@
 
 ---
 
-# v2.37.0 (Wed Jan 21 2026)
+## v2.37.0 (Wed Jan 21 2026)
 
 #### 🚀 Enhancement
 
@@ -349,7 +358,7 @@
 
 ---
 
-# v2.36.3 (Tue Jan 20 2026)
+## v2.36.3 (Tue Jan 20 2026)
 
 #### 🐛 Bug Fix
 
@@ -364,7 +373,7 @@
 
 ---
 
-# v2.36.2 (Thu Dec 18 2025)
+## v2.36.2 (Thu Dec 18 2025)
 
 #### 🐛 Bug Fix
 
@@ -400,7 +409,7 @@
 
 ---
 
-# v2.36.1 (Wed Oct 22 2025)
+## v2.36.1 (Wed Oct 22 2025)
 
 #### 🐛 Bug Fix
 
@@ -436,7 +445,7 @@
 
 ---
 
-# v2.36.0 (Thu Sep 18 2025)
+## v2.36.0 (Thu Sep 18 2025)
 
 #### 🚀 Enhancement
 
@@ -485,7 +494,7 @@
 
 ---
 
-# v2.35.0 (Thu Jul 10 2025)
+## v2.35.0 (Thu Jul 10 2025)
 
 #### 🚀 Enhancement
 
@@ -498,7 +507,7 @@
 
 ---
 
-# v2.34.5 (Mon Jul 07 2025)
+## v2.34.5 (Mon Jul 07 2025)
 
 #### 🐛 Bug Fix
 
@@ -526,7 +535,7 @@
 
 ---
 
-# v2.34.4 (Thu Jul 03 2025)
+## v2.34.4 (Thu Jul 03 2025)
 
 #### 🐛 Bug Fix
 
@@ -552,7 +561,7 @@
 
 ---
 
-# v2.34.3 (Mon May 05 2025)
+## v2.34.3 (Mon May 05 2025)
 
 #### 🐛 Bug Fix
 
@@ -584,7 +593,7 @@
 
 ---
 
-# v2.34.2 (Fri Mar 28 2025)
+## v2.34.2 (Fri Mar 28 2025)
 
 #### 🐛 Bug Fix
 
@@ -610,7 +619,7 @@
 
 ---
 
-# v2.34.1 (Thu Mar 13 2025)
+## v2.34.1 (Thu Mar 13 2025)
 
 #### 🐛 Bug Fix
 
@@ -634,7 +643,7 @@
 
 ---
 
-# v2.34.0 (Mon Feb 10 2025)
+## v2.34.0 (Mon Feb 10 2025)
 
 #### 🚀 Enhancement
 
@@ -662,7 +671,7 @@
 
 ---
 
-# v2.33.0 (Wed Jan 15 2025)
+## v2.33.0 (Wed Jan 15 2025)
 
 #### 🚀 Enhancement
 
@@ -691,7 +700,7 @@
 
 ---
 
-# v2.32.0 (Mon Dec 02 2024)
+## v2.32.0 (Mon Dec 02 2024)
 
 #### 🚀 Enhancement
 
@@ -718,7 +727,7 @@
 
 ---
 
-# v2.31.0 (Wed Nov 20 2024)
+## v2.31.0 (Wed Nov 20 2024)
 
 #### 🚀 Enhancement
 
@@ -736,7 +745,7 @@
 
 ---
 
-# v2.30.0 (Mon Nov 18 2024)
+## v2.30.0 (Mon Nov 18 2024)
 
 #### 🚀 Enhancement
 
@@ -770,7 +779,7 @@
 
 ---
 
-# v2.29.1 (Tue Oct 29 2024)
+## v2.29.1 (Tue Oct 29 2024)
 
 #### 🐛 Bug Fix
 
@@ -793,7 +802,7 @@
 
 ---
 
-# v2.29.0 (Tue Oct 22 2024)
+## v2.29.0 (Tue Oct 22 2024)
 
 #### 🚀 Enhancement
 
@@ -835,7 +844,7 @@
 
 ---
 
-# v2.28.0 (Tue Aug 13 2024)
+## v2.28.0 (Tue Aug 13 2024)
 
 #### 🚀 Enhancement
 
@@ -860,7 +869,7 @@
 
 ---
 
-# v2.27.1 (Sun Jun 02 2024)
+## v2.27.1 (Sun Jun 02 2024)
 
 #### 🐛 Bug Fix
 
@@ -880,7 +889,7 @@
 
 ---
 
-# v2.26.0 (Mon May 13 2024)
+## v2.26.0 (Mon May 13 2024)
 
 #### 🚀 Enhancement
 
@@ -908,7 +917,7 @@
 
 ---
 
-# v2.25.1 (Wed Jan 17 2024)
+## v2.25.1 (Wed Jan 17 2024)
 
 #### 🐛 Bug Fix
 
@@ -928,7 +937,7 @@
 
 ---
 
-# v2.25.0 (Thu Dec 07 2023)
+## v2.25.0 (Thu Dec 07 2023)
 
 #### 🚀 Enhancement
 
@@ -941,7 +950,7 @@
 
 ---
 
-# v2.24.6 (Mon Nov 20 2023)
+## v2.24.6 (Mon Nov 20 2023)
 
 #### 🏠 Internal
 
@@ -958,7 +967,7 @@
 
 ---
 
-# v2.24.5 (Thu Nov 16 2023)
+## v2.24.5 (Thu Nov 16 2023)
 
 #### 🐛 Bug Fix
 
@@ -975,7 +984,7 @@
 
 ---
 
-# v2.24.4 (Thu Nov 16 2023)
+## v2.24.4 (Thu Nov 16 2023)
 
 #### 🐛 Bug Fix
 
@@ -995,7 +1004,7 @@
 
 ---
 
-# v2.24.3 (Thu Oct 26 2023)
+## v2.24.3 (Thu Oct 26 2023)
 
 #### 🐛 Bug Fix
 
@@ -1013,7 +1022,7 @@
 
 ---
 
-# v2.24.2 (Thu Oct 19 2023)
+## v2.24.2 (Thu Oct 19 2023)
 
 #### 🐛 Bug Fix
 
@@ -1026,7 +1035,7 @@
 
 ---
 
-# v2.24.1 (Thu Oct 19 2023)
+## v2.24.1 (Thu Oct 19 2023)
 
 #### 🐛 Bug Fix
 
@@ -1051,7 +1060,7 @@
 
 ---
 
-# v2.24.0 (Mon Jun 05 2023)
+## v2.24.0 (Mon Jun 05 2023)
 
 #### 🚀 Enhancement
 
@@ -1069,7 +1078,7 @@
 
 ---
 
-# v2.23.0 (Tue May 16 2023)
+## v2.23.0 (Tue May 16 2023)
 
 #### 🚀 Enhancement
 
@@ -1082,7 +1091,7 @@
 
 ---
 
-# v2.22.5 (Wed Apr 26 2023)
+## v2.22.5 (Wed Apr 26 2023)
 
 #### 🐛 Bug Fix
 
@@ -1095,7 +1104,7 @@
 
 ---
 
-# v2.22.4 (Wed Apr 26 2023)
+## v2.22.4 (Wed Apr 26 2023)
 
 #### 🐛 Bug Fix
 
@@ -1107,7 +1116,7 @@
 
 ---
 
-# v2.22.3 (Tue Apr 25 2023)
+## v2.22.3 (Tue Apr 25 2023)
 
 #### 🐛 Bug Fix
 
@@ -1119,7 +1128,7 @@
 
 ---
 
-# v2.22.2 (Thu Apr 20 2023)
+## v2.22.2 (Thu Apr 20 2023)
 
 #### 🐛 Bug Fix
 
@@ -1132,7 +1141,7 @@
 
 ---
 
-# v2.22.1 (Mon Apr 17 2023)
+## v2.22.1 (Mon Apr 17 2023)
 
 #### 🐛 Bug Fix
 
@@ -1145,7 +1154,7 @@
 
 ---
 
-# v2.22.0 (Mon Apr 17 2023)
+## v2.22.0 (Mon Apr 17 2023)
 
 #### 🚀 Enhancement
 
@@ -1158,7 +1167,7 @@
 
 ---
 
-# v2.21.0 (Fri Mar 24 2023)
+## v2.21.0 (Fri Mar 24 2023)
 
 #### 🚀 Enhancement
 
@@ -1175,7 +1184,7 @@
 
 ---
 
-# v2.20.0 (Thu Mar 16 2023)
+## v2.20.0 (Thu Mar 16 2023)
 
 #### 🚀 Enhancement
 
@@ -1202,7 +1211,7 @@
 
 ---
 
-# v2.19.0 (Fri Feb 17 2023)
+## v2.19.0 (Fri Feb 17 2023)
 
 #### 🚀 Enhancement
 
@@ -1215,7 +1224,7 @@
 
 ---
 
-# v2.18.1 (Tue Feb 14 2023)
+## v2.18.1 (Tue Feb 14 2023)
 
 #### 🐛 Bug Fix
 
@@ -1228,7 +1237,7 @@
 
 ---
 
-# v2.18.0 (Fri Feb 10 2023)
+## v2.18.0 (Fri Feb 10 2023)
 
 #### 🚀 Enhancement
 
@@ -1252,7 +1261,7 @@
 
 ---
 
-# v2.17.0 (Tue Jan 31 2023)
+## v2.17.0 (Tue Jan 31 2023)
 
 #### 🚀 Enhancement
 
@@ -1278,7 +1287,7 @@
 
 ---
 
-# v2.16.0 (Tue Dec 13 2022)
+## v2.16.0 (Tue Dec 13 2022)
 
 #### 🚀 Enhancement
 
@@ -1291,7 +1300,7 @@
 
 ---
 
-# v2.15.0 (Fri Dec 09 2022)
+## v2.15.0 (Fri Dec 09 2022)
 
 ### Release Notes
 
@@ -1323,7 +1332,7 @@ Allows merchants to supply an identifier for shipping details. Shipping details 
 
 ---
 
-# v2.14.0 (Fri Nov 11 2022)
+## v2.14.0 (Fri Nov 11 2022)
 
 #### 🚀 Enhancement
 
@@ -1336,7 +1345,7 @@ Allows merchants to supply an identifier for shipping details. Shipping details 
 
 ---
 
-# v2.13.2 (Fri Nov 11 2022)
+## v2.13.2 (Fri Nov 11 2022)
 
 #### 🐛 Bug Fix
 
@@ -1349,7 +1358,7 @@ Allows merchants to supply an identifier for shipping details. Shipping details 
 
 ---
 
-# v2.13.1 (Thu Nov 10 2022)
+## v2.13.1 (Thu Nov 10 2022)
 
 #### 🐛 Bug Fix
 
@@ -1373,7 +1382,7 @@ Allows merchants to supply an identifier for shipping details. Shipping details 
 
 ---
 
-# v2.13.0 (Thu Oct 20 2022)
+## v2.13.0 (Thu Oct 20 2022)
 
 #### 🚀 Enhancement
 
@@ -1397,7 +1406,7 @@ Allows merchants to supply an identifier for shipping details. Shipping details 
 
 ---
 
-# v2.12.0 (Thu Sep 01 2022)
+## v2.12.0 (Thu Sep 01 2022)
 
 #### 🚀 Enhancement
 
@@ -1419,7 +1428,7 @@ Allows merchants to supply an identifier for shipping details. Shipping details 
 
 ---
 
-# v2.11.8 (Mon Aug 01 2022)
+## v2.11.8 (Mon Aug 01 2022)
 
 #### 🐛 Bug Fix
 
@@ -1436,7 +1445,7 @@ Allows merchants to supply an identifier for shipping details. Shipping details 
 
 ---
 
-# v2.11.7 (Fri Jul 08 2022)
+## v2.11.7 (Fri Jul 08 2022)
 
 #### 🐛 Bug Fix
 
@@ -1459,7 +1468,7 @@ Allows merchants to supply an identifier for shipping details. Shipping details 
 
 ---
 
-# v2.11.6 (Fri Jun 10 2022)
+## v2.11.6 (Fri Jun 10 2022)
 
 ### Release Notes
 
@@ -1480,7 +1489,7 @@ Adds the capability for popup redirects to have a custom size set by individual 
 
 ---
 
-# v2.11.5 (Thu Jun 09 2022)
+## v2.11.5 (Thu Jun 09 2022)
 
 #### 🐛 Bug Fix
 
@@ -1493,7 +1502,7 @@ Adds the capability for popup redirects to have a custom size set by individual 
 
 ---
 
-# v2.11.4 (Tue Jun 07 2022)
+## v2.11.4 (Tue Jun 07 2022)
 
 #### 🏠 Internal
 
@@ -1506,7 +1515,7 @@ Adds the capability for popup redirects to have a custom size set by individual 
 
 ---
 
-# v2.11.3 (Tue Jun 07 2022)
+## v2.11.3 (Tue Jun 07 2022)
 
 #### 🐛 Bug Fix
 
@@ -1519,7 +1528,7 @@ Adds the capability for popup redirects to have a custom size set by individual 
 
 ---
 
-# v2.11.2 (Tue Jun 07 2022)
+## v2.11.2 (Tue Jun 07 2022)
 
 #### 🏠 Internal
 
@@ -1532,7 +1541,7 @@ Adds the capability for popup redirects to have a custom size set by individual 
 
 ---
 
-# v2.11.1 (Fri May 20 2022)
+## v2.11.1 (Fri May 20 2022)
 
 #### 🐛 Bug Fix
 
@@ -1550,7 +1559,7 @@ Adds the capability for popup redirects to have a custom size set by individual 
 
 ---
 
-# v2.11.0 (Tue May 10 2022)
+## v2.11.0 (Tue May 10 2022)
 
 #### 🚀 Enhancement
 
@@ -1563,7 +1572,7 @@ Adds the capability for popup redirects to have a custom size set by individual 
 
 ---
 
-# v2.10.0 (Mon May 09 2022)
+## v2.10.0 (Mon May 09 2022)
 
 ### Release Notes
 
@@ -1589,7 +1598,7 @@ Updates handling of `iframeHost` and `apiHost` so that both use `https` by defau
 
 ---
 
-# v2.9.1 (Wed Apr 27 2022)
+## v2.9.1 (Wed Apr 27 2022)
 
 #### 🐛 Bug Fix
 
@@ -1604,7 +1613,7 @@ Updates handling of `iframeHost` and `apiHost` so that both use `https` by defau
 
 ---
 
-# v2.9.0 (Fri Apr 01 2022)
+## v2.9.0 (Fri Apr 01 2022)
 
 #### 🚀 Enhancement
 
@@ -1639,7 +1648,7 @@ Updates handling of `iframeHost` and `apiHost` so that both use `https` by defau
 
 ---
 
-# v2.8.2 (Wed Mar 09 2022)
+## v2.8.2 (Wed Mar 09 2022)
 
 #### 🐛 Bug Fix
 
@@ -1652,7 +1661,7 @@ Updates handling of `iframeHost` and `apiHost` so that both use `https` by defau
 
 ---
 
-# v2.8.1 (Tue Feb 08 2022)
+## v2.8.1 (Tue Feb 08 2022)
 
 #### 🐛 Bug Fix
 
@@ -1665,7 +1674,7 @@ Updates handling of `iframeHost` and `apiHost` so that both use `https` by defau
 
 ---
 
-# v2.8.0 (Fri Feb 04 2022)
+## v2.8.0 (Fri Feb 04 2022)
 
 #### 🚀 Enhancement
 
@@ -1678,7 +1687,7 @@ Updates handling of `iframeHost` and `apiHost` so that both use `https` by defau
 
 ---
 
-# v2.7.1 (Wed Jan 26 2022)
+## v2.7.1 (Wed Jan 26 2022)
 
 #### 🐛 Bug Fix
 
@@ -1691,7 +1700,7 @@ Updates handling of `iframeHost` and `apiHost` so that both use `https` by defau
 
 ---
 
-# v2.7.0 (Tue Jan 18 2022)
+## v2.7.0 (Tue Jan 18 2022)
 
 ### Release Notes
 
@@ -1721,7 +1730,7 @@ Allows for the pass through of a statement descriptor object. The statement desc
 
 ---
 
-# v2.6.1 (Wed Jan 12 2022)
+## v2.6.1 (Wed Jan 12 2022)
 
 #### 🐛 Bug Fix
 
@@ -1734,7 +1743,7 @@ Allows for the pass through of a statement descriptor object. The statement desc
 
 ---
 
-# v2.6.0 (Tue Jan 11 2022)
+## v2.6.0 (Tue Jan 11 2022)
 
 #### 🚀 Enhancement
 
@@ -1751,7 +1760,7 @@ Allows for the pass through of a statement descriptor object. The statement desc
 
 ---
 
-# v2.5.1 (Mon Jan 10 2022)
+## v2.5.1 (Mon Jan 10 2022)
 
 #### 🐛 Bug Fix
 
@@ -1768,7 +1777,7 @@ Allows for the pass through of a statement descriptor object. The statement desc
 
 ---
 
-# v2.5.0 (Wed Dec 22 2021)
+## v2.5.0 (Wed Dec 22 2021)
 
 ### Release Notes
 
@@ -1802,7 +1811,7 @@ Adds support for theming radio inputs using `inputRadioBorder` and `inputRadioBo
 
 ---
 
-# v2.4.0 (Thu Dec 16 2021)
+## v2.4.0 (Thu Dec 16 2021)
 
 ### Release Notes
 
@@ -1832,7 +1841,7 @@ Embed React will now re-render on prop changes. This uses React `memo` with a de
 
 ---
 
-# v2.3.0 (Tue Dec 14 2021)
+## v2.3.0 (Tue Dec 14 2021)
 
 #### 🚀 Enhancement
 
@@ -1845,7 +1854,7 @@ Embed React will now re-render on prop changes. This uses React `memo` with a de
 
 ---
 
-# v2.2.0 (Tue Dec 14 2021)
+## v2.2.0 (Tue Dec 14 2021)
 
 #### 🚀 Enhancement
 
@@ -1863,7 +1872,7 @@ Embed React will now re-render on prop changes. This uses React `memo` with a de
 
 ---
 
-# v2.1.0 (Thu Nov 18 2021)
+## v2.1.0 (Thu Nov 18 2021)
 
 #### 🚀 Enhancement
 
@@ -1876,7 +1885,7 @@ Embed React will now re-render on prop changes. This uses React `memo` with a de
 
 ---
 
-# v2.0.0 (Thu Nov 18 2021)
+## v2.0.0 (Thu Nov 18 2021)
 
 ### Release Notes
 
@@ -1897,7 +1906,7 @@ The `environment` property can now only be set to either `production` or `sandbo
 
 ---
 
-# v1.5.3 (Mon Nov 15 2021)
+## v1.5.3 (Mon Nov 15 2021)
 
 #### 🐛 Bug Fix
 
@@ -1910,7 +1919,7 @@ The `environment` property can now only be set to either `production` or `sandbo
 
 ---
 
-# v1.5.2 (Mon Nov 08 2021)
+## v1.5.2 (Mon Nov 08 2021)
 
 #### 🐛 Bug Fix
 
@@ -1923,7 +1932,7 @@ The `environment` property can now only be set to either `production` or `sandbo
 
 ---
 
-# v1.5.1 (Mon Nov 08 2021)
+## v1.5.1 (Mon Nov 08 2021)
 
 ### Release Notes
 
@@ -1944,7 +1953,7 @@ Dismissing Apple Pay previously left the checkout in a pending state when the us
 
 ---
 
-# v1.5.0 (Fri Nov 05 2021)
+## v1.5.0 (Fri Nov 05 2021)
 
 #### 🚀 Enhancement
 
@@ -1957,7 +1966,7 @@ Dismissing Apple Pay previously left the checkout in a pending state when the us
 
 ---
 
-# v1.4.4 (Tue Nov 02 2021)
+## v1.4.4 (Tue Nov 02 2021)
 
 #### 🐛 Bug Fix
 
@@ -1970,7 +1979,7 @@ Dismissing Apple Pay previously left the checkout in a pending state when the us
 
 ---
 
-# v1.4.3 (Thu Oct 28 2021)
+## v1.4.3 (Thu Oct 28 2021)
 
 #### 🐛 Bug Fix
 
@@ -1984,7 +1993,7 @@ Dismissing Apple Pay previously left the checkout in a pending state when the us
 
 ---
 
-# v1.4.2 (Tue Oct 26 2021)
+## v1.4.2 (Tue Oct 26 2021)
 
 #### 🐛 Bug Fix
 
@@ -1997,7 +2006,7 @@ Dismissing Apple Pay previously left the checkout in a pending state when the us
 
 ---
 
-# v1.4.1 (Wed Oct 20 2021)
+## v1.4.1 (Wed Oct 20 2021)
 
 #### 🐛 Bug Fix
 
@@ -2010,7 +2019,7 @@ Dismissing Apple Pay previously left the checkout in a pending state when the us
 
 ---
 
-# v1.4.0 (Tue Oct 19 2021)
+## v1.4.0 (Tue Oct 19 2021)
 
 #### 🚀 Enhancement
 
@@ -2024,7 +2033,7 @@ Dismissing Apple Pay previously left the checkout in a pending state when the us
 
 ---
 
-# v1.3.10 (Fri Aug 27 2021)
+## v1.3.10 (Fri Aug 27 2021)
 
 #### 🐛 Bug Fix
 
@@ -2037,7 +2046,7 @@ Dismissing Apple Pay previously left the checkout in a pending state when the us
 
 ---
 
-# v1.3.9 (Tue Aug 24 2021)
+## v1.3.9 (Tue Aug 24 2021)
 
 #### 🐛 Bug Fix
 
@@ -2063,7 +2072,7 @@ Dismissing Apple Pay previously left the checkout in a pending state when the us
 
 ---
 
-# v1.3.8 (Mon Aug 02 2021)
+## v1.3.8 (Mon Aug 02 2021)
 
 #### 🐛 Bug Fix
 
@@ -2076,7 +2085,7 @@ Dismissing Apple Pay previously left the checkout in a pending state when the us
 
 ---
 
-# v1.3.7 (Tue Jul 27 2021)
+## v1.3.7 (Tue Jul 27 2021)
 
 #### 🐛 Bug Fix
 
@@ -2088,7 +2097,7 @@ Dismissing Apple Pay previously left the checkout in a pending state when the us
 
 ---
 
-# v1.3.6 (Tue Jul 27 2021)
+## v1.3.6 (Tue Jul 27 2021)
 
 #### 🐛 Bug Fix
 
