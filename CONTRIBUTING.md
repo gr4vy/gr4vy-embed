@@ -57,44 +57,62 @@ pnpm run test
 > see more details on our current coverage level. Missed lines can be explored
 > by opening the `coverage/index.html` file after a test has been run.
 
-## Releasing a PR
+## Releasing
 
-Raising a PR against the `main` branch will trigger Github actions. In order to produce a meaninful changelog, we use Auto https://intuit.github.io/auto/ to manage versioning and change logs. This allows us to edit the PR directly before merging.
+[release-please](https://github.com/googleapis/release-please) manages versions and the changelog, through the Release workflow (`.github/workflows/release.yml`). Merging to `main` never publishes to npm on its own: release-please keeps a release PR open with the next version and changelog, merging that PR stages both packages on npm, and they go live only after an npm package owner approves them.
 
-### PR Titles
+`@gr4vy/embed` and `@gr4vy/embed-react` always release together, with the same version.
 
-Auto will use the PR title as the message in the change log. This means it needs to be human readable and meaningful.
-Try to avoid using ticket numbers or meta information - instead describe the value the change brings.
+### PR titles
 
-### Release notes
+PRs are squash-merged, so the PR title becomes the commit message and the changelog line. The required `pr-title` check enforces [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`, scope optional. Write it for package users, without ticket numbers.
 
-PR titles are limited in character length and you may need to provide more details. You can add a `## Release Notes` section for this.
-Only this section will appear in the Change Log, not the entire body of the PR.
+Only these types release, and only when the PR changes `packages/embed` or `packages/embed-react`:
 
-```md
-## Release Notes
+| PR title                                             | Version bump                |
+| ---------------------------------------------------- | --------------------------- |
+| `feat(embed): add a locale option`                   | minor, e.g. 2.44.1 → 2.45.0 |
+| `fix: …`, `perf: …` or `revert: …`                   | patch, e.g. 2.44.1 → 2.44.2 |
+| `feat!: drop the legacy option` (`!` after any type) | major, e.g. 2.44.1 → 3.0.0  |
 
-Write additional notes here...
+When a release includes several PRs, the biggest bump wins. Other types (`chore`, `ci`, `docs`, `test`, `refactor`, `build`, `style`) don't release.
+
+To ship a dependency update, title it `fix(deps):` and raise the range in that package's `package.json`. The lockfile isn't published, so lockfile-only changes never release. Renovate titles its PRs `chore(deps):`, so retitle one that needs to ship.
+
+The old `auto` labels (`release`, `patch`, `minor`, `major`) and `## Release Notes` sections are ignored.
+
+Merged a PR with the wrong title? Add the corrected title to the merged PR's description in an override block. The release PR picks it up on the next merge to `main`.
+
+```
+BEGIN_COMMIT_OVERRIDE
+fix: the corrected title
+END_COMMIT_OVERRIDE
 ```
 
-### Labels
+### Merging the release PR
 
-Labels inform what type of change has occured so that the correct semver number can be assigned for the release.
+release-please opens the release PR as `chore(main): release X.Y.Z` and updates it after each merge to `main`. Like any PR, it needs an approval and green checks. Check the version and the `CHANGELOG.md` entry, then merge it. The Release workflow then:
 
-The following labels will increment the version number:
+1. tags `vX.Y.Z` and creates a draft GitHub Release
+2. stages both packages on npm
+3. publishes the GitHub Release
+4. comments on the release PR, asking an npm package owner to approve
 
-- `major` - 💥 Breaking Change (major)
-- `minor` - 🚀 Enhancement (minor)
-- `patch` - 🐛 Bug Fix (patch)
-- `performance` - 🏎 Performance (patch)
+### Approving on npm
 
-The following labels will have no effect on the version:
+Staging uploads a version to npm without making it installable. It goes live when a package owner approves it with 2FA. `npm owner ls @gr4vy/embed` lists the owners. The comment on the release PR is the only notice, so ping an owner there if nobody picks it up.
 
-- `internal` - 🏠 Internal (no version)
-- `documentation` - 📝 Documentation (no version)
-- `test`- 🧪 Tests (no version)
-- `dependencies` - 🔩 Dependency Updates (no version)
+1. Run `npm stage list @gr4vy/embed` and `npm stage list @gr4vy/embed-react` until the new version shows `status: staged`, not `validating`. This usually takes a few minutes.
+2. On npmjs.com, approve the newest staged version of `@gr4vy/embed` first, then of `@gr4vy/embed-react`, which depends on it.
+3. Reject any older staged versions. Approving an older one moves `latest` back.
+4. Check both are live: `npm view @gr4vy/embed dist-tags` and `npm view @gr4vy/embed-react dist-tags` show the new version as `latest`.
 
-Finally, to trigger a release you must include the release label:
+### If a release fails
 
-- `release` - Create a release when PR is merged
+- **Outage or flaky step:** use "Re-run failed jobs" on the Release run. A re-run doesn't stage a version twice.
+- **Bug in the Release workflow:** a re-run uses the workflow from the release commit, so it fails the same way. Fix the workflow in a PR, then do these three steps together:
+  1. A repo admin deletes the draft release and its tag: `gh release delete vX.Y.Z --cleanup-tag --yes`.
+  2. Change the release PR's label from `autorelease: tagged` to `autorelease: pending`.
+  3. Merge the fix. On every push to `main`, release-please releases any merged release PR labelled `autorelease: pending`, so this merge retries X.Y.Z with the fixed workflow, even though the fix itself is a `ci:` change.
+
+  Any other merge to `main` between steps 2 and 3 would retry with the broken workflow and fail again.
