@@ -79,8 +79,6 @@ When a release includes several PRs, the biggest bump wins. Other types (`chore`
 
 To ship a dependency update, title it `fix(deps):` and raise the range in that package's `package.json`. The lockfile isn't published, so lockfile-only changes never release. Renovate titles its PRs `chore(deps):`, so retitle one that needs to ship.
 
-The old `auto` labels (`release`, `patch`, `minor`, `major`) and `## Release Notes` sections are ignored.
-
 Merged a PR with the wrong title? Add the corrected title to the merged PR's description in an override block. The release PR picks it up on the next merge to `main`.
 
 ```
