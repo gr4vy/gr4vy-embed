@@ -238,7 +238,7 @@ describe('loadApplePaySdk', () => {
     const result = await loadPromise
     expect(result).toBe(false)
     expect(warnSpy).toHaveBeenCalledWith(
-      'Gr4vy - Loading the Apple Pay JS SDK too too long. Consider adding the script directly to the page instead.',
+      'Gr4vy - Loading the Apple Pay JS SDK took too long. Consider adding the script directly to the page instead.',
       null
     )
   })
