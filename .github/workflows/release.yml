@@ -19,7 +19,9 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    environment: release
+    environment:
+      name: release
+      deployment: false
     permissions:
       id-token: write
     outputs:
@@ -99,7 +101,9 @@ jobs:
     needs: [release-please, release-pack]
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment: release
+    environment:
+      name: release
+      deployment: false
     permissions:
       contents: write
       id-token: write
