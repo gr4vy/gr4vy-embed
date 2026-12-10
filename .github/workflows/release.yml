@@ -125,7 +125,8 @@ jobs:
 
       - name: Stage on npm
         run: |
-          for tgz in dist/*.tgz; do
+          # The ./ matters: npm reads "dist/x.tgz" as the GitHub repo dist/x.tgz.
+          for tgz in ./dist/*.tgz; do
             status=0
             npm stage publish "$tgz" --tag latest > out.log 2>&1 || status=$?
             cat out.log
