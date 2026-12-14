@@ -33,7 +33,7 @@ overrides:
   compression: ^1.8.2
   # fixes https://github.com/advisories/GHSA-x5fp-wj9c-mxmx and
   # https://github.com/advisories/GHSA-4mjr-xmp4-gh2g
-  qs: ^6.16.1
+  qs: ^6.17.2
   # fixes https://github.com/advisories/GHSA-rj75-hqrm-r3gf
   postcss-selector-parser: ^7.1.7
 minimumReleaseAgeExclude:
