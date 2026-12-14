@@ -4,3 +4,8 @@
 
 # minimatch GHSA-g3hv-75wg-m249 (DoS via glob patterns; dev only, through typescript-eslint; patterns come from our own config). Fixed only in minimatch 11, and @typescript-eslint/typescript-estree requires ^10. Wait for a 10.x patch or for typescript-eslint to support minimatch 11.
 CVE-2026-118764
+
+# css-what GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff (CSS injection when untrusted selectors are re-emitted, and stack overflow on deeply nested selectors; dev only, through enzyme > cheerio 1.0.0-rc.5 and html-webpack-plugin > renderkid; selectors come from our own tests and templates). Fixed only in css-what 8.1.0, which is ESM-only: Jest cannot load it and no parent accepts it. Drop once enzyme is gone and css-select ships on css-what 8.
+CVE-2026-141399
+CVE-2026-141400
+CVE-2026-141401
