@@ -4,13 +4,15 @@ on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
 
-permissions:
-  pull-requests: read
+permissions: {}
 
 jobs:
   pr-title:
     runs-on: ubuntu-latest
     timeout-minutes: 2
+
+    permissions:
+      pull-requests: read
 
     steps:
       - name: Check the PR title is a conventional commit

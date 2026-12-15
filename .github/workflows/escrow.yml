@@ -5,24 +5,32 @@ on:
     # 03:20 on every day-of-week from Monday through Friday
     - cron: '20 3 * * 1-5'
 
+permissions: {}
+
 jobs:
   escrow:
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
     steps:
-      - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
 
       - name: Get repository name
-        run: echo "REPOSITORY_NAME=${GITHUB_REPOSITORY#*/}" >> $GITHUB_ENV
+        run: echo "REPOSITORY_NAME=${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
 
       - name: Create archive in tmp
-        run: tar -cvzf ${{ runner.temp }}/${{ env.REPOSITORY_NAME }}.tar.gz .
+        run: tar -cvzf "$RUNNER_TEMP/$REPOSITORY_NAME.tar.gz" .
 
       - name: Symmetric encryption with gpg
+        env:
+          ESCROW_GPG_PASSPHRASE: ${{ secrets.ESCROW_GPG_PASSPHRASE }}
         run: |
-          echo ${{ secrets.ESCROW_GPG_PASSPHRASE }} | gpg \
+          echo "$ESCROW_GPG_PASSPHRASE" | gpg \
             --symmetric \
             --cipher-algo aes256 \
             --digest-algo sha256 \
@@ -34,8 +42,8 @@ jobs:
             --quiet --no-greeting \
             --pinentry-mode loopback \
             --passphrase-fd 0 \
-            --output ${{ runner.temp }}/${{ env.REPOSITORY_NAME }}.tar.gz.gpg \
-            ${{ runner.temp }}/${{ env.REPOSITORY_NAME }}.tar.gz
+            --output "$RUNNER_TEMP/$REPOSITORY_NAME.tar.gz.gpg" \
+            "$RUNNER_TEMP/$REPOSITORY_NAME.tar.gz"
 
       # A GitHub Action would have been prefered, but all seem to have issues.
       #
@@ -45,10 +53,12 @@ jobs:
       #
       # Very basic solution to get us going:
       - name: Commit to storage repo
+        env:
+          ESCROW_PRIVATE_SSH_KEY: ${{ secrets.ESCROW_PRIVATE_SSH_KEY }}
         run: |
           # setup the github deploy key
           mkdir -p ~/.ssh
-          echo "${{ secrets.ESCROW_PRIVATE_SSH_KEY }}" > ~/.ssh/id_ed25519
+          echo "$ESCROW_PRIVATE_SSH_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
 
           # setup git
@@ -62,10 +72,10 @@ jobs:
           GIT_SSH_COMMAND=$GIT_SSH git clone --depth 1 git@github.com:gr4vy-escrow/software-escrow.git "$CLONE_DIR"
 
           # copy the new encrypted archive file
-          cp -R "${{ runner.temp }}/${{ env.REPOSITORY_NAME }}.tar.gz.gpg" "$CLONE_DIR"
+          cp -R "$RUNNER_TEMP/$REPOSITORY_NAME.tar.gz.gpg" "$CLONE_DIR"
 
           # commit the new file
-          INPUT_COMMIT_MESSAGE="Update from ${{ env.REPOSITORY_NAME }}"
+          INPUT_COMMIT_MESSAGE="Update from $REPOSITORY_NAME"
           cd "$CLONE_DIR"
           git add .
           git commit --message "$INPUT_COMMIT_MESSAGE"

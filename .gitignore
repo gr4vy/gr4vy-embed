@@ -9,3 +9,4 @@ types
 packages/*/src/**/*.js
 .env
 .npmrc
+/.idea/
