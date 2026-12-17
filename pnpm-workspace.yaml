@@ -35,7 +35,7 @@ overrides:
   # https://github.com/advisories/GHSA-4mjr-xmp4-gh2g
   qs: ^6.17.2
   # fixes https://github.com/advisories/GHSA-rj75-hqrm-r3gf
-  postcss-selector-parser: ^7.1.7
+  postcss-selector-parser: ^7.2.1
 minimumReleaseAgeExclude:
   # Renovate security update: fast-uri@3.1.7
   - fast-uri@3.1.7
