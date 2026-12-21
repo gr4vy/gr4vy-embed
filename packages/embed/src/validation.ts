@@ -331,6 +331,38 @@ export const validateCondition = ({
   return false
 }
 
+export const validatePaymentAgreement = ({
+  argument,
+  value,
+  message,
+  required,
+}: {
+  argument: string
+  value: any
+  message: string
+  required?: boolean
+}): boolean => {
+  const valid =
+    typeof value === 'object' &&
+    value !== null &&
+    ['recurring', 'automaticReload', 'deferred'].includes(value.type) &&
+    typeof value.description === 'string' &&
+    typeof value.managementUrl === 'string' &&
+    Number.isInteger(value.amount) &&
+    (value.type !== 'recurring' ||
+      ['day', 'month', 'year'].includes(value.interval)) &&
+    (value.type !== 'automaticReload' ||
+      Number.isInteger(value.thresholdAmount)) &&
+    (value.type !== 'deferred' || typeof value.deferredDate === 'string')
+
+  if (canSkipValidation({ required, value }) || valid) {
+    return true
+  }
+
+  emitArgumentError({ argument, message })
+  return false
+}
+
 export const validateAutoSelectOption = ({
   argument,
   value,
@@ -638,4 +670,11 @@ export const validate = (options: SetupConfig) =>
     message: 'must be a string',
     required: false,
     type: 'string',
+  }) &&
+  validatePaymentAgreement({
+    argument: 'paymentAgreement',
+    value: options.paymentAgreement,
+    message:
+      'must have a type of "recurring", "automaticReload" or "deferred", a description, a managementUrl and an amount',
+    required: false,
   })

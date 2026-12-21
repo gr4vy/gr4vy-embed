@@ -67,6 +67,7 @@ export const optionKeys = [
   'allowLocalNetworkAccess',
   'installmentCount',
   'approvalExpiresAt',
+  'paymentAgreement',
 ]
 
 // Map of cleanup callbacks
@@ -191,7 +192,7 @@ export function setup(setupConfig: SetupConfig) {
       await hasLoadedApplePaySdk
 
       const supportedApplePayVersion = browserSupportsApplePay()
-        ? detectSupportedVersion()
+        ? detectSupportedVersion(Boolean(config.paymentAgreement))
         : 0
 
       if (supportedApplePayVersion) {

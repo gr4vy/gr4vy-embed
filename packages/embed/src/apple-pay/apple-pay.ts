@@ -78,7 +78,7 @@ export const createApplePayController = (
     | 'appleCancelSession$'
     | 'appleCompleteSession$'
   >,
-  version: 3 | 4 | 5
+  version: 3 | 4 | 5 | 14
 ) => {
   let session: ApplePaySession // only a single session at a time
 

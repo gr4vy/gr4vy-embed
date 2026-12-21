@@ -66,7 +66,33 @@ export type Config = {
   installmentCount?: number
   approvalExpiresAt?: string | null
   topLevelDomain?: string | null
+  paymentAgreement?: PaymentAgreement
 }
+
+type PaymentAgreementBase = {
+  description: string
+  managementUrl: string
+  amount: number
+  billingAgreement?: string
+}
+
+export type PaymentAgreement =
+  | (PaymentAgreementBase & {
+      type: 'recurring'
+      interval: 'day' | 'month' | 'year'
+      intervalCount?: number
+      startDate?: string
+      endDate?: string
+    })
+  | (PaymentAgreementBase & {
+      type: 'automaticReload'
+      thresholdAmount: number
+    })
+  | (PaymentAgreementBase & {
+      type: 'deferred'
+      deferredDate: string
+      freeCancellationDate?: string
+    })
 
 export type BillingDetails = {
   firstName: string

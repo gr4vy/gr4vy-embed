@@ -17,7 +17,11 @@ export const browserSupportsApplePay = () => {
   return isSupported
 }
 
-export const detectSupportedVersion = () => {
+// Recurring, automatic reload and deferred payment requests need version 14
+export const detectSupportedVersion = (hasPaymentAgreement = false) => {
+  if (hasPaymentAgreement && ApplePaySession.supportsVersion(14)) {
+    return 14
+  }
   if (ApplePaySession.supportsVersion(5)) {
     return 5
   }
