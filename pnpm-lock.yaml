@@ -14,7 +14,7 @@ overrides:
   postcss: ^8.5.34
   webpack-dev-middleware: ^7.4.6
   proxy-addr: ^2.0.8
-  shell-quote: ^1.11.0
+  shell-quote: ^1.12.0
   source-map-js: ^1.2.2
   compression: ^1.8.2
   qs: ^6.17.2
